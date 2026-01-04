@@ -1,0 +1,340 @@
+================================================================================
+                    COMANDOS IMPORTANTES DE GIT
+================================================================================
+
+═══════════════════════════════════════════════════════════════════════════════
+2. INICIALIZAR Y CLONAR REPOSITORIOS
+═══════════════════════════════════════════════════════════════════════════════
+
+git init
+    → Inicializa un nuevo repositorio Git en el directorio actual
+
+git clone https://github.com/usuario/repositorio.git
+    → Clona un repositorio remoto a tu máquina local
+
+git clone https://github.com/usuario/repositorio.git nombre-carpeta
+    → Clona el repositorio en una carpeta con nombre específico
+
+═══════════════════════════════════════════════════════════════════════════════
+3. VERIFICAR ESTADO Y CAMBIOS
+═══════════════════════════════════════════════════════════════════════════════
+
+git status
+    → Muestra el estado actual del repositorio (archivos modificados, staged, etc.)
+
+git log
+    → Muestra el historial de commits (presiona 'q' para salir)
+
+git log --oneline
+    → Muestra el historial de commits en una línea por commit
+
+git log --graph --oneline --all
+    → Muestra el historial con gráfico visual de todas las ramas
+
+git diff
+    → Muestra las diferencias entre archivos modificados y la versión staged
+
+git diff --staged
+    → Muestra las diferencias entre archivos staged y el último commit
+
+git show
+    → Muestra los cambios del último commit
+
+═══════════════════════════════════════════════════════════════════════════════
+4. AGREGAR Y COMMIT
+═══════════════════════════════════════════════════════════════════════════════
+
+git add nombre-archivo
+    → Agrega un archivo específico al área de staging
+
+git add .
+    → Agrega todos los archivos modificados al área de staging
+
+git add *.js
+    → Agrega todos los archivos .js al área de staging
+
+git commit -m "Mensaje del commit"
+    → Crea un commit con los archivos staged y un mensaje
+
+git commit -am "Mensaje del commit"
+    → Agrega todos los archivos modificados y hace commit en un solo paso
+    → (Solo funciona con archivos ya rastreados por Git)
+
+git commit --amend
+    → Modifica el último commit (cambia el mensaje o agrega archivos)
+
+git commit --amend -m "Nuevo mensaje"
+    → Modifica el mensaje del último commit
+
+═══════════════════════════════════════════════════════════════════════════════
+5. DESHACER CAMBIOS
+═══════════════════════════════════════════════════════════════════════════════
+
+git restore nombre-archivo
+    → Deshace los cambios en un archivo (lo restaura al último commit)
+
+git restore --staged nombre-archivo
+    → Quita un archivo del área de staging (pero mantiene los cambios)
+
+git reset HEAD nombre-archivo
+    → Quita un archivo del área de staging (versión anterior del comando)
+
+git reset --soft HEAD~1
+    → Deshace el último commit pero mantiene los cambios staged
+
+git reset --hard HEAD~1
+    → Deshace el último commit y elimina todos los cambios (¡CUIDADO!)
+
+git reset --hard origin/main
+    → Restaura el repositorio al estado del remoto (¡CUIDADO! Pierdes cambios locales)
+
+═══════════════════════════════════════════════════════════════════════════════
+6. RAMAS (BRANCHES)
+═══════════════════════════════════════════════════════════════════════════════
+
+git branch
+    → Lista todas las ramas locales
+
+git branch -a
+    → Lista todas las ramas (locales y remotas)
+
+git branch nombre-rama
+    → Crea una nueva rama (pero no cambia a ella)
+
+git checkout nombre-rama
+    → Cambia a la rama especificada
+
+git checkout -b nombre-rama
+    → Crea una nueva rama y cambia a ella en un solo paso
+
+git switch nombre-rama
+    → Cambia a la rama especificada (comando más moderno)
+
+git switch -c nombre-rama
+    → Crea una nueva rama y cambia a ella (comando más moderno)
+
+git branch -d nombre-rama
+    → Borra una rama local (solo si está fusionada)
+
+git branch -D nombre-rama
+    → Fuerza la eliminación de una rama local (aunque no esté fusionada)
+
+git push origin --delete nombre-rama
+    → Borra una rama remota en GitHub
+
+git branch -m nombre-viejo nombre-nuevo
+    → Renombra una rama local
+
+═══════════════════════════════════════════════════════════════════════════════
+7. FUSIONAR (MERGE)
+═══════════════════════════════════════════════════════════════════════════════
+
+git merge nombre-rama
+    → Fusiona la rama especificada con la rama actual
+
+git merge --no-ff nombre-rama
+    → Fusiona creando un commit de merge explícito
+
+git merge --abort
+    → Cancela un merge en progreso si hay conflictos
+
+═══════════════════════════════════════════════════════════════════════════════
+8. REPOSITORIOS REMOTOS
+═══════════════════════════════════════════════════════════════════════════════
+
+git remote -v
+    → Lista todos los repositorios remotos configurados
+
+git remote add origin https://github.com/usuario/repo.git
+    → Agrega un repositorio remoto llamado "origin"
+
+git remote remove origin
+    → Elimina el repositorio remoto llamado "origin"
+
+git remote rename origin nuevo-nombre
+    → Renombra un repositorio remoto
+
+git fetch origin
+    → Descarga los cambios del remoto pero no los fusiona
+
+git fetch origin nombre-rama
+    → Descarga los cambios de una rama específica del remoto
+
+git pull origin nombre-rama
+    → Descarga y fusiona los cambios del remoto (fetch + merge)
+
+git pull
+    → Descarga y fusiona los cambios de la rama actual del remoto
+
+git push origin nombre-rama
+    → Sube los commits de la rama al repositorio remoto
+
+git push -u origin nombre-rama
+    → Sube la rama y establece el tracking con el remoto
+
+git push
+    → Sube los commits de la rama actual al remoto (si está configurado)
+
+git push --all origin
+    → Sube todas las ramas al remoto
+
+═══════════════════════════════════════════════════════════════════════════════
+9. ETIQUETAS (TAGS)
+═══════════════════════════════════════════════════════════════════════════════
+
+git tag
+    → Lista todas las etiquetas
+
+git tag nombre-etiqueta
+    → Crea una etiqueta en el commit actual
+
+git tag -a v1.0 -m "Versión 1.0"
+    → Crea una etiqueta anotada con mensaje
+
+git tag -d nombre-etiqueta
+    → Borra una etiqueta local
+
+git push origin nombre-etiqueta
+    → Sube una etiqueta al remoto
+
+git push --tags
+    → Sube todas las etiquetas al remoto
+
+═══════════════════════════════════════════════════════════════════════════════
+10. STASH (GUARDAR CAMBIOS TEMPORALMENTE)
+═══════════════════════════════════════════════════════════════════════════════
+
+git stash
+    → Guarda temporalmente los cambios sin hacer commit
+
+git stash save "Mensaje descriptivo"
+    → Guarda los cambios con un mensaje descriptivo
+
+git stash list
+    → Lista todos los stashes guardados
+
+git stash pop
+    → Aplica el último stash y lo elimina
+
+git stash apply
+    → Aplica el último stash pero lo mantiene guardado
+
+git stash drop
+    → Elimina el último stash sin aplicarlo
+
+git stash clear
+    → Elimina todos los stashes
+
+═══════════════════════════════════════════════════════════════════════════════
+11. IGNORAR ARCHIVOS (.gitignore)
+═══════════════════════════════════════════════════════════════════════════════
+
+# Crear o editar el archivo .gitignore para ignorar archivos
+
+node_modules/          → Ignora la carpeta node_modules
+*.log                  → Ignora todos los archivos .log
+.DS_Store              → Ignora archivos del sistema macOS
+.env                   → Ignora archivos de variables de entorno
+dist/                  → Ignora la carpeta dist
+build/                 → Ignora la carpeta build
+
+═══════════════════════════════════════════════════════════════════════════════
+12. CONFLICTOS Y RESOLUCIÓN
+═══════════════════════════════════════════════════════════════════════════════
+
+git status
+    → Muestra archivos con conflictos
+
+git diff
+    → Muestra las diferencias y conflictos
+
+# Después de resolver conflictos manualmente:
+git add nombre-archivo
+    → Marca el archivo como resuelto
+
+git commit
+    → Completa el merge después de resolver conflictos
+
+═══════════════════════════════════════════════════════════════════════════════
+13. FLUJO DE TRABAJO TÍPICO
+═══════════════════════════════════════════════════════════════════════════════
+
+# 1. Crear nueva rama para una funcionalidad
+git checkout -b feature/nueva-funcionalidad
+
+# 2. Hacer cambios y commits
+git add .
+git commit -m "feat: agregar nueva funcionalidad"
+
+# 3. Subir la rama al remoto
+git push -u origin feature/nueva-funcionalidad
+
+# 4. Fusionar con develop o main
+git checkout main
+git pull origin main
+git merge feature/nueva-funcionalidad
+git push origin main
+
+# 5. Borrar la rama local y remota
+git branch -d feature/nueva-funcionalidad
+git push origin --delete feature/nueva-funcionalidad
+
+═══════════════════════════════════════════════════════════════════════════════
+14. COMANDOS ÚTILES ADICIONALES
+═══════════════════════════════════════════════════════════════════════════════
+
+git clean -n
+    → Muestra qué archivos serían eliminados (dry-run)
+
+git clean -f
+    → Elimina archivos no rastreados por Git
+
+git clean -fd
+    → Elimina archivos y directorios no rastreados
+
+git reflog
+    → Muestra el historial de todas las acciones (útil para recuperar commits)
+
+git cherry-pick commit-hash
+    → Aplica un commit específico de otra rama a la rama actual
+
+git rebase nombre-rama
+    → Reaplica los commits de la rama actual sobre otra rama
+
+git rebase --abort
+    → Cancela un rebase en progreso
+
+git blame nombre-archivo
+    → Muestra quién modificó cada línea de un archivo
+
+git grep "texto"
+    → Busca texto en todos los archivos del repositorio
+
+═══════════════════════════════════════════════════════════════════════════════
+15. CONVENCIONES DE MENSAJES DE COMMIT
+═══════════════════════════════════════════════════════════════════════════════
+
+feat:     → Nueva funcionalidad
+fix:      → Corrección de bug
+docs:     → Cambios en documentación
+style:    → Cambios de formato (espacios, comas, etc.)
+refactor: → Refactorización de código
+test:     → Agregar o modificar tests
+chore:    → Tareas de mantenimiento
+
+Ejemplo: git commit -m "feat: agregar componente Timer con useEffect"
+
+═══════════════════════════════════════════════════════════════════════════════
+NOTAS IMPORTANTES:
+═══════════════════════════════════════════════════════════════════════════════
+
+⚠️  CUIDADO con: git reset --hard (pierdes cambios permanentemente)
+⚠️  CUIDADO con: git push --force (puede sobrescribir trabajo de otros)
+⚠️  Siempre haz git pull antes de git push para evitar conflictos
+⚠️  Usa git status frecuentemente para ver el estado de tu repositorio
+⚠️  Los commits locales no afectan el remoto hasta que hagas git push
+
+================================================================================
+                            ¡ÉXITO CON GIT!
+================================================================================
+

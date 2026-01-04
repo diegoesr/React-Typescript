@@ -9,8 +9,8 @@ export default function Counter() {
 
     return (
         <div className='mt-5'>
-            <h3>Counter: useState</h3>
-            <span>Valor: {counter}</span>
+            <h3>Counter</h3>
+            <span>Valor {counter}</span>
             <br />
             <button 
                 onClick={() => incrementar(1)}
